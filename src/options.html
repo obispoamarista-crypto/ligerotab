@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Ajustes de Ligeroweb</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  main{max-width:680px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:26px;margin-bottom:4px}
+  h2{font-size:18px;margin:36px 0 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+  .item{padding:14px 16px}
+  .item+.item{border-top:1px solid var(--line)}
+  .item small{display:block;color:var(--soft);font-size:13px}
+  select,textarea,input[type=text]{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+  textarea{width:100%;min-height:92px;margin-top:8px;font:13px/1.5 ui-monospace,Consolas,monospace;resize:vertical}
+  #hidden li{padding:6px 0;overflow-wrap:anywhere}
+  #hidden ul{list-style:none;margin:0;padding:0}
+  code{font:13px ui-monospace,Consolas,monospace}
+  #saved{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--brand);color:var(--on-brand);padding:8px 14px;border-radius:8px;font-weight:600}
+  .err{color:var(--warn)}
+</style>
+<main>
+  <h1>Ajustes de Ligeroweb</h1>
+  <p class="soft">Los cambios se guardan solos.</p>
+
+  <h2>Bloqueo</h2>
+  <div class="card" id="groups"></div>
+
+  <h2>Ahorro máximo</h2>
+  <div class="card">
+    <label class="item row"><span>Activar ahorro máximo<small>No descarga imágenes, vídeos ni fuentes, pide versiones ligeras y duerme pestañas a los 2 minutos. Los iconos de algunos sitios pueden verse mal.</small></span><input type="checkbox" class="switch" id="max"></label>
+    <div class="item"><label for="media">Sitios que conservan imágenes y vídeos</label><textarea id="media" spellcheck="false"></textarea><p class="err" id="mediaErr" role="alert"></p></div>
+  </div>
+
+  <h2>Memoria</h2>
+  <div class="card" id="mem">
+    <label class="item row"><span>Dormir pestañas automáticamente<small>Una pestaña dormida sigue en su sitio y se recarga al volver a ella.</small></span><input type="checkbox" class="switch" data-mem="on"></label>
+    <label class="item row"><span>Dormir después de<small>Tiempo sin entrar en ella.</small></span>
+      <select id="minutes"><option value="0">5 segundos</option><option value="1">1 minuto</option><option value="2">2 minutos</option><option value="5">5 minutos</option><option value="10">10 minutos</option><option value="20">20 minutos</option><option value="45">45 minutos</option><option value="120">2 horas</option></select></label>
+    <label class="item row"><span>Pestañas despiertas a la vez<small>Las que abres por encima de este número esperan sin cargar hasta que entras. Con ahorro máximo, 5 como mucho.</small></span>
+      <select id="limit"><option value="1">Solo la que estoy viendo</option><option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="40">40</option><option value="0">Sin límite</option></select></label>
+    <label class="item row" id="pressureRow"><span>Acelerar si queda poca memoria<small>Con menos del 12 % de RAM libre, bastan 5 minutos sin uso.</small></span><input type="checkbox" class="switch" data-mem="pressure"></label>
+    <label class="item row"><span>Proteger texto sin enviar<small>No duerme una pestaña donde hayas escrito algo que no enviaste.</small></span><input type="checkbox" class="switch" data-mem="forms"></label>
+    <label class="item row"><span>Proteger sonido y vídeo</span><input type="checkbox" class="switch" data-mem="audio"></label>
+    <label class="item row"><span>Proteger pestañas fijadas</span><input type="checkbox" class="switch" data-mem="pinned"></label>
+  </div>
+
+  <h2>Sitios</h2>
+  <div class="card">
+    <div class="item"><label for="paused">Sin bloqueo</label><small>Un sitio por línea, por ejemplo: ejemplo.com</small><textarea id="paused" spellcheck="false"></textarea><p class="err" id="pausedErr" role="alert"></p></div>
+    <div class="item"><label for="never">Nunca duermen</label><small>Las videollamadas más comunes ya están protegidas.</small><textarea id="never" spellcheck="false"></textarea><p class="err" id="neverErr" role="alert"></p></div>
+  </div>
+
+  <h2>Elementos que ocultaste</h2>
+  <div class="card"><div class="item" id="hidden"></div></div>
+
+  <h2>Acerca de</h2>
+  <p id="about" class="soft"></p>
+</main>
+<div id="saved" role="status" hidden>Guardado</div>
+<script type="module" src="options.js"></script>
+</html>

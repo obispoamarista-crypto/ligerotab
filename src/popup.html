@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Ligeroweb</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  body{width:340px}
+  header{padding:8px 14px 2px}
+  h1{font-size:15px}
+  h2{font-size:13px;font-weight:600;color:var(--soft)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:6px 10px;padding:11px 13px}
+  section>*+*{margin-top:9px}
+  .site{font-size:17px;font-weight:700;overflow-wrap:anywhere;line-height:1.25}
+  .big{font-size:30px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+  #tabs{display:flex;flex-wrap:wrap;gap:4px}
+  #tabs i{width:14px;height:10px;border-radius:3px 3px 0 0;background:var(--brand)}
+  #tabs i.z{background:none;border:1.5px solid var(--asleep)}
+  select{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+  .wide{width:100%}
+  footer{padding:0 14px 8px;font-size:12px}
+</style>
+<header class="row"><h1>Ligeroweb</h1><button class="btn" id="options">Ajustes</button></header>
+<main>
+  <section id="block">
+    <div class="row">
+      <div><h2>Anuncios y rastreadores</h2><p class="site" id="site"></p></div>
+      <input type="checkbox" class="switch" id="shield" aria-label="Bloquear en este sitio">
+    </div>
+    <p id="state" role="status"></p>
+    <button class="btn wide" id="pick">Ocultar un elemento de la página</button>
+  </section>
+  <section id="saver">
+    <label class="row"><span><strong>Ahorro máximo</strong><br><span class="soft">Sin imágenes, vídeos ni fuentes.</span></span><input type="checkbox" class="switch" id="max"></label>
+    <label class="row" id="mediaRow"><span>Mostrar imágenes en este sitio</span><input type="checkbox" class="switch" id="media"></label>
+  </section>
+  <section id="memory">
+    <div class="row"><h2>Memoria</h2><span class="soft" id="ram"></span></div>
+    <p><span class="big" id="asleep">0</span> <span id="of"></span></p>
+    <div id="tabs" aria-hidden="true"></div>
+    <button class="btn main wide" id="sleep">Dormir las demás pestañas</button>
+    <p class="soft" id="result" role="status" hidden></p>
+    <label class="row"><span>Dormir después de</span><select id="minutes"><option value="0">5 segundos</option><option value="1">1 minuto</option><option value="2">2 minutos</option><option value="5">5 minutos</option><option value="10">10 minutos</option><option value="20">20 minutos</option><option value="45">45 minutos</option><option value="120">2 horas</option></select></label>
+    <label class="row"><span>Pestañas despiertas</span><select id="limit"><option value="1">Solo la visible</option><option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="40">40</option><option value="0">Sin límite</option></select></label>
+    <label class="row" id="neverRow"><span>Este sitio nunca duerme</span><input type="checkbox" class="switch" id="never"></label>
+  </section>
+</main>
+<footer class="soft" id="foot" hidden></footer>
+<script type="module" src="popup.js"></script>
+</html>

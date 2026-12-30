@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Ligeroweb: sin anuncios y con menos memoria",
+  "short_name": "Ligeroweb",
+  "description": "Bloquea anuncios, rastreadores y ventanas emergentes, y duerme las pestañas que no usas sin perder lo que estabas escribiendo.",
+  "version": "0",
+  "icons": { "16": "img/16.png", "32": "img/32.png", "48": "img/48.png", "128": "img/128.png" },
+  "action": { "default_popup": "popup.html", "default_icon": { "16": "img/16.png", "32": "img/32.png" } },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "permissions": ["activeTab", "alarms", "declarativeNetRequest", "scripting", "storage", "tabs", "webNavigation"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    { "matches": ["http://*/*", "https://*/*"], "js": ["content.js"], "run_at": "document_start", "all_frames": true }
+  ]
+}

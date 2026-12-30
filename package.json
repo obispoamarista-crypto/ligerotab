@@ -1,0 +1,17 @@
+{
+  "name": "ligeroweb",
+  "version": "1.4.2",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "description": "Bloqueador de anuncios y ahorrador de memoria para navegadores Chromium y Firefox",
+  "scripts": {
+    "filtros": "node scripts/fetch-lists.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/unit.test.mjs",
+    "test:navegador": "node tests/browser.mjs && node tests/memory.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
