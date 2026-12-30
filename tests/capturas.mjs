@@ -55,4 +55,9 @@ await ui.evaluate(() => document.querySelector('#mem').previousElementSibling.sc
 await ui.evaluate(() => scrollBy(0, -20)); await wait(300);
 await ui.screenshot({ path: `${out}/captura-4.png` });
 await render('mosaico-440x280.png', 440, 280, `<div style="height:280px;background:#1f5c4d;color:#fff;display:flex;align-items:center;justify-content:center;gap:22px"><div style="background:#e3ece8;border-radius:28px;padding:16px"><img src="${icon}" width="96" height="96" style="display:block"></div><b style="font-size:44px;letter-spacing:-.02em">Ligerotab</b></div>`);
+const tab = on => `<i style="width:92px;height:66px;border-radius:14px 14px 0 0;${on ? 'background:#f0a35c' : 'border:4px solid #5b8f81;border-bottom-width:4px'}"></i>`;
+await render('marquesina-1400x560.png', 1400, 560, `<div style="height:560px;background:#1f5c4d;color:#fff;display:grid;grid-template-columns:1fr 520px;align-items:center;gap:60px;padding:0 100px">
+  <div><div style="display:flex;align-items:center;gap:32px"><div style="background:#e3ece8;border-radius:36px;padding:20px"><img src="${icon}" width="116" height="116" style="display:block"></div><b style="font-size:96px;letter-spacing:-.03em">Ligerotab</b></div>
+  <div style="font-size:38px;line-height:1.3;margin-top:36px;color:#d3e4de">Menos anuncios. Menos memoria.</div></div>
+  <div style="display:grid;grid-template-columns:repeat(4,92px);gap:34px 40px;justify-content:end">${Array.from({ length: 12 }, (_, i) => tab(i === 5)).join('')}</div></div>`);
 process.exit(0);
