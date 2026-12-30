@@ -8,7 +8,7 @@ let settings; // promesa en caché mientras el proceso siga despierto
 const current = () => (settings ??= load());
 
 let queue = Promise.resolve();
-const enqueue = fn => (queue = queue.then(fn).catch(e => console.error('Ligeroweb:', e)));
+const enqueue = fn => (queue = queue.then(fn).catch(e => console.error('Ligerotab:', e)));
 
 const schedule = async () => {
   const s = await current();
@@ -104,7 +104,7 @@ const handlers = {
 
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   if (sender.id !== chrome.runtime.id || !sender.tab || !Object.hasOwn(handlers, msg?.type)) return;
-  handlers[msg.type](msg, sender).then(reply, e => { console.error('Ligeroweb:', e); reply(null); });
+  handlers[msg.type](msg, sender).then(reply, e => { console.error('Ligerotab:', e); reply(null); });
   return true;
 });
 

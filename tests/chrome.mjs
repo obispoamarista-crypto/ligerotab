@@ -1,4 +1,4 @@
-// Abre Chromium con Ligeroweb y lo maneja por CDP. Playwright no sirve aquí: finge que todas las pestañas están a la vista.
+// Abre Chromium con Ligerotab y lo maneja por CDP. Playwright no sirve aquí: finge que todas las pestañas están a la vista.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -36,11 +36,11 @@ async function attach(target) {
   return { send, run, close: () => ws.close() };
 }
 let sw;
-// Chrome trae otras extensiones internas: se elige la que se llama Ligeroweb.
+// Chrome trae otras extensiones internas: se elige la que se llama Ligerotab.
 assert.ok(await until(async () => {
   for (const t of (await targets()).filter(x => x.type === 'service_worker' && x.url.endsWith('/background.js'))) {
     const s = await attach(t);
-    if (await s.run(() => globalThis.chrome?.runtime?.getManifest().short_name) === 'Ligeroweb') { sw = t; s.close(); return true; }
+    if (await s.run(() => globalThis.chrome?.runtime?.getManifest().short_name) === 'Ligerotab') { sw = t; s.close(); return true; }
     s.close();
   }
   return false;

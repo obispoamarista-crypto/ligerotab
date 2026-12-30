@@ -1,18 +1,18 @@
-# Ligeroweb
+# Ligerotab
 
 Extensión que bloquea anuncios, rastreadores y ventanas emergentes, y duerme las pestañas inactivas para liberar memoria.
 
 ## Instalar
 
 **Chrome, Edge, Brave, Opera, Vivaldi** (Chromium 122 o posterior)
-1. Descomprime `ligero-chromium.zip` en una carpeta que no vayas a borrar.
+1. Descomprime `ligerotab-chromium.zip` en una carpeta que no vayas a borrar.
 2. Abre `chrome://extensions` (en Edge, `edge://extensions`) y activa el **Modo de desarrollador**.
 3. Pulsa **Cargar descomprimida** y elige la carpeta.
 4. Desactiva otros bloqueadores: dos a la vez gastan más y pueden romper páginas.
 
 **Firefox** (128 o posterior)
 1. Abre `about:debugging#/runtime/this-firefox`.
-2. Pulsa **Cargar complemento temporal** y elige `ligero-firefox.zip`.
+2. Pulsa **Cargar complemento temporal** y elige `ligerotab-firefox.zip`.
 
 Firefox la retira al cerrarse. Para dejarla fija hay que firmarla en addons.mozilla.org.
 
@@ -52,8 +52,8 @@ Si `Cargar descomprimida` rechaza una expresión regular tras actualizar las lis
 
 - Los filtros van dentro del paquete: se renuevan al publicar una versión nueva, no a diario.
 - La primera visita a un sitio que necesita scriptlets puede llegar tarde a los anuncios incrustados en la página. Desde la segunda se aplican antes de que cargue. Esos sitios (máximo 400) se guardan solo en el equipo, y nunca los visitados en privado.
-- Una pestaña abierta antes de instalar Ligeroweb no duerme hasta recargarla, porque no se sabe si tiene texto sin enviar.
-- YouTube puede tardar varios segundos en empezar un vídeo cuando detecta un bloqueador; pasa con cualquiera, no solo con Ligeroweb.
+- Una pestaña abierta antes de instalar Ligerotab no duerme hasta recargarla, porque no se sabe si tiene texto sin enviar.
+- YouTube puede tardar varios segundos en empezar un vídeo cuando detecta un bloqueador; pasa con cualquiera, no solo con Ligerotab.
 - Un vídeo en pausa puede volver al principio si su pestaña se durmió.
 - Se omiten los filtros que abren contenido de pago, porque la Chrome Web Store lo prohíbe (`opensPaywall` en `scripts/parse.mjs`).
 - Se omiten los filtros que Manifest V3 no permite expresar (el recuento está en `info.json`).

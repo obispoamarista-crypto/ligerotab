@@ -1,4 +1,4 @@
-Ligeroweb se distribuye bajo la GPL-3.0 o posterior (LICENSE.txt). Incluye material de terceros:
+Ligerotab se distribuye bajo la GPL-3.0 o posterior (LICENSE.txt). Incluye material de terceros:
 
 - uBlock Origin (scriptlets/ y war/). Copyright (C) Raymond Hill y colaboradores. GPL-3.0.
   https://github.com/gorhill/uBlock
@@ -11,4 +11,4 @@ Ligeroweb se distribuye bajo la GPL-3.0 o posterior (LICENSE.txt). Incluye mater
 
 Las listas se han modificado: se convirtieron al formato declarativeNetRequest y a archivos por sitio, y se
 omitieron los filtros que ese formato no admite y los que abren contenido de pago.
-Ligeroweb no está afiliado a ninguno de estos proyectos.
+Ligerotab no está afiliado a ninguno de estos proyectos.

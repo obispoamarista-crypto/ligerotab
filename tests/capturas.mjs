@@ -54,5 +54,5 @@ await ui.screenshot({ path: `${out}/captura-3.png` });
 await ui.evaluate(() => document.querySelector('#mem').previousElementSibling.scrollIntoView());
 await ui.evaluate(() => scrollBy(0, -20)); await wait(300);
 await ui.screenshot({ path: `${out}/captura-4.png` });
-await render('mosaico-440x280.png', 440, 280, `<div style="height:280px;background:#1f5c4d;color:#fff;display:flex;align-items:center;justify-content:center;gap:22px"><div style="background:#e3ece8;border-radius:28px;padding:16px"><img src="${icon}" width="96" height="96" style="display:block"></div><b style="font-size:44px;letter-spacing:-.02em">Ligeroweb</b></div>`);
+await render('mosaico-440x280.png', 440, 280, `<div style="height:280px;background:#1f5c4d;color:#fff;display:flex;align-items:center;justify-content:center;gap:22px"><div style="background:#e3ece8;border-radius:28px;padding:16px"><img src="${icon}" width="96" height="96" style="display:block"></div><b style="font-size:44px;letter-spacing:-.02em">Ligerotab</b></div>`);
 process.exit(0);

@@ -96,7 +96,7 @@ async function drawHidden() {
     li.append(text, b);
     ul.append(li);
   }
-  $('hidden').replaceChildren(ul.children.length ? ul : 'Ninguno. Desde el panel de Ligeroweb puedes ocultar cualquier parte de una página.');
+  $('hidden').replaceChildren(ul.children.length ? ul : 'Ninguno. Desde el panel de Ligerotab puedes ocultar cualquier parte de una página.');
 }
 drawHidden();
 

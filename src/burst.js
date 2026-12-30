@@ -12,7 +12,7 @@ let held; // promesa de Map(id de pestaña → momento), con copia en storage.se
 const heldTabs = () => (held ??= chrome.storage.session.get('held').then(r => new Map(r.held ?? [])));
 
 let queue = Promise.resolve();
-const serial = fn => (queue = queue.then(fn).catch(e => console.error('Ligeroweb:', e)));
+const serial = fn => (queue = queue.then(fn).catch(e => console.error('Ligerotab:', e)));
 
 async function commit(map) {
   await chrome.storage.session.set({ held: [...map] });

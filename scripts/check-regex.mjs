@@ -10,7 +10,7 @@ const regexes = new Map();
 for (const f of await readdir(dir)) for (const r of JSON.parse(await readFile(new URL(f, dir), 'utf8'))) {
   if (r.condition.regexFilter) regexes.set(r.condition.regexFilter, { regex: r.condition.regexFilter, isCaseSensitive: !!r.condition.isUrlFilterCaseSensitive });
 }
-// Una regla inválida impide cargar Ligeroweb, así que se consulta desde una extensión mínima.
+// Una regla inválida impide cargar Ligerotab, así que se consulta desde una extensión mínima.
 const probe = await mkdtemp(join(tmpdir(), 'regex-'));
 await writeFile(join(probe, 'manifest.json'), JSON.stringify({ manifest_version: 3, name: 'regex', version: '1', permissions: ['declarativeNetRequest'], background: { service_worker: 'b.js' } }));
 await writeFile(join(probe, 'b.js'), '');

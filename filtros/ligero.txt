@@ -1,4 +1,4 @@
-! Filtros propios de Ligeroweb, para lo que las listas públicas aún no cubren.
+! Filtros propios de Ligerotab, para lo que las listas públicas aún no cubren.
 ! Pixabay: imágenes patrocinadas de iStock (franja y tarjetas de la cuadrícula)
 ||media.istockphoto.com^$image,domain=pixabay.com
 pixabay.com##div[class*="cell--"]:has(img[src^="https://media.istockphoto.com/"])
